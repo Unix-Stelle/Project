@@ -37,7 +37,13 @@ int main() {
     catch (const exception& e) {
         cerr << e.what() << endl;
         return EXIT_FAILURE;
-    }
-
+    
     return EXIT_SUCCESS;
+
+    if (EXIT_SUCCESS = true) {
+        cout << "Working";
+    }
+    else {
+        cout << "Broken";
+    }
 }
