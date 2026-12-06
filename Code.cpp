@@ -1,7 +1,6 @@
 #include <vulkan/vulkan.h>
 
 #include <iostream>
-#include <stdexcept>
 #include <cstdlib>
 
 using namespace std;
@@ -39,11 +38,5 @@ int main() {
         return EXIT_FAILURE;
     
     return EXIT_SUCCESS;
-
-    if (EXIT_SUCCESS = true) {
-        cout << "Working";
-    }
-    else {
-        cout << "Broken";
     }
 }
