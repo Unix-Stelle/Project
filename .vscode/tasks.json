@@ -9,7 +9,7 @@
                 "-g",
                 "-std=c++17",
                 "-I\"${workspaceFolder}/include\"",
-                "\"${workspaceFolder}/src/main.cpp\"",
+                "\"${workspaceFolder}/Code.cpp\"",
                 "\"${workspaceFolder}/src/glad.c\"",
                 "-lglfw",
                 "-lGL",
