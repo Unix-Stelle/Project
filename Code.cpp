@@ -21,7 +21,7 @@ int main()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     // * glfw window creation
-    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "LearnOpenGL", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Gandere Sim", NULL, NULL);
     if (window == NULL)
     {
         cout << "Failed to create GLFW window" << endl;
@@ -45,8 +45,7 @@ int main()
         processInput(window);
 
         // * Render
-        
-        glClearColor(0.498f, 0.5f, 1.0f, 1.0f);
+        glClearColor(0.498f, 0.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         // * Swap buffers and poll IO events (keys pressed/released, mouse moved etc.)
@@ -71,7 +70,6 @@ void processInput(GLFWwindow *window)
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
-    /* * make sure the viewport matches the new window dimensions; note that width 
-    *    and height will be significantly larger than specified on retina displays.  */
+    // * make sure the viewport matches the new window dimensions; note that width and height will be significantly larger than specified on retina displays.
     glViewport(0, 0, width, height);
 }
