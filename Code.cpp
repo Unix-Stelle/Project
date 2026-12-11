@@ -27,7 +27,7 @@ void processInput(GLFWwindow *window)
     if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, true);
     }
-   static bool f11WasPressed = false;
+    static bool f11WasPressed = false;
     bool f11IsPressed = glfwGetKey(window, GLFW_KEY_F11) == GLFW_PRESS;
 
     if (f11IsPressed && !f11WasPressed) {
