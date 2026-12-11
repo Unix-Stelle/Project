@@ -9,6 +9,7 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void processInput(GLFWwindow *window);
 
 // TODO: Make these settings changeable later in menu
+bool IsFullScreen = false;
 unsigned int SCR_WIDTH = 960;
 unsigned int SCR_HEIGHT = 540;
 unsigned int VAO, VBO; // * Vertex Buffer Objects
@@ -26,10 +27,24 @@ void processInput(GLFWwindow *window)
     if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, true);
     }
+   static bool f11WasPressed = false;
+    bool f11IsPressed = glfwGetKey(window, GLFW_KEY_F11) == GLFW_PRESS;
+
+    if (f11IsPressed && !f11WasPressed) {
+        if (glfwGetWindowMonitor(window) == nullptr) {
+            GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+            const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+            glfwSetWindowMonitor(window, monitor, 0, 0, mode->width, mode->height, mode->refreshRate);
+        } else {
+            glfwSetWindowMonitor(window, nullptr, 100, 100, 800, 600, 0);
+        }
+    }
+
+    f11WasPressed = f11IsPressed;
+
 }
 
 // * Whenever the window size changed (by OS or user resize) this callback function executes
-
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
     // * make sure the viewport matches the new window dimensions; note that width and height will be significantly larger than specified on retina displays.
