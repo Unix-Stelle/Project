@@ -9,7 +9,7 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void processInput(GLFWwindow *window);
 
 // TODO: Make these settings changeable later in menu
-bool IsFullScreen = false;
+bool IsFullScreen = false; 
 unsigned int SCR_WIDTH = 960;
 unsigned int SCR_HEIGHT = 540;
 unsigned int VAO, VBO; // * Vertex Buffer Objects
@@ -24,7 +24,7 @@ float vertices[] = {
 // * Process all input: query GLFW whether relevant keys are pressed/released this frame and react accordingly
 void processInput(GLFWwindow *window)
 {
-    if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS) {
+    if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, true);
     }
    static bool f11WasPressed = false;
