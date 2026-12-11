@@ -1,2 +1,2 @@
 # Project
-Game project, C++, YanSim Clone
+Game project, C++, GandereSim Clone
