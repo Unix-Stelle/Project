@@ -35,8 +35,10 @@ void processInput(GLFWwindow *window)
             GLFWmonitor* monitor = glfwGetPrimaryMonitor();
             const GLFWvidmode* mode = glfwGetVideoMode(monitor);
             glfwSetWindowMonitor(window, monitor, 0, 0, mode->width, mode->height, mode->refreshRate);
+            IsFullScreen = true;
         } else {
             glfwSetWindowMonitor(window, nullptr, 100, 100, 800, 600, 0);
+            IsFullScreen = false;
         }
     }
 
@@ -54,9 +56,10 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 const char* vertexShaderSource = R"(
 #version 330 core
 layout (location = 0) in vec3 aPos;
+uniform vec2 uScale;
 void main()
 {
-    gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);
+    gl_Position = vec4(aPos.x * uScale.x, aPos.y * uScale.y, aPos.z, 1.0);
 }
 )";
 
@@ -136,6 +139,7 @@ int main()
     }
 
     unsigned int shaderProgram = createShaderProgram(vertexShaderSource, fragmentShaderSource);
+    int scaleLocation = glGetUniformLocation(shaderProgram, "uScale");
 
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1,&VBO);
@@ -160,6 +164,17 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
 
         glUseProgram(shaderProgram);
+        int width, height;
+        glfwGetFramebufferSize(window, &width, &height);
+
+        float scaleX = 1.0f;
+        float scaleY = 1.0f;
+        if (IsFullScreen && width > 0 && height > 0) {
+            scaleX = static_cast<float>(SCR_WIDTH) / static_cast<float>(width);
+            scaleY = static_cast<float>(SCR_HEIGHT) / static_cast<float>(height);
+        }
+        glUniform2f(scaleLocation, scaleX, scaleY);
+
         glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
