@@ -98,13 +98,16 @@ unsigned int createShaderProgram(const char* vertSrc, const char* fragSrc) {
         cout << "Shader link error:\n" << infoLog << endl;
     }
 
+    int nrAttributes;
+    glGetIntegerv(GL_MAX_VERTEX_ATTRIBS,  &nrAttributes);
+    cout << "Max nr of vertex attributes supported: " << nrAttributes << endl;
+
     glDeleteShader(vertexShader);
     glDeleteShader(fragmentShader);
     return program;
 }
 
-int main()
-{
+int main() {
     // * Initialize and configure
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
