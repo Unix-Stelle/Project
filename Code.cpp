@@ -22,13 +22,13 @@ float vertices[] = {
 };
 
 // * Process all input: query GLFW whether relevant keys are pressed/released this frame and react accordingly
-void processInput(GLFWwindow *window)
-{
+void processInput(GLFWwindow *window) {
+    static bool f11WasPressed = false;
+    bool f11IsPressed = glfwGetKey(window, GLFW_KEY_F11) == GLFW_PRESS;
+
     if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, true);
     }
-    static bool f11WasPressed = false;
-    bool f11IsPressed = glfwGetKey(window, GLFW_KEY_F11) == GLFW_PRESS;
 
     if (f11IsPressed && !f11WasPressed) {
         if (glfwGetWindowMonitor(window) == nullptr) {
@@ -45,8 +45,7 @@ void processInput(GLFWwindow *window)
 }
 
 // * Whenever the window size changed (by OS or user resize) this callback function executes
-void framebuffer_size_callback(GLFWwindow* window, int width, int height)
-{
+void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     // * make sure the viewport matches the new window dimensions; note that width and height will be significantly larger than specified on retina displays.
     glViewport(0, 0, width, height);
 }
@@ -54,8 +53,7 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 const char* vertexShaderSource = R"(
 #version 330 core
 layout (location = 0) in vec3 aPos;
-void main()
-{
+void main() {
     gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);
 }
 )";
@@ -63,8 +61,7 @@ void main()
 const char* fragmentShaderSource = R"(
 #version 330 core
 out vec4 FragColor;
-void main()
-{
+void main() {
     FragColor = vec4(1.0, 0.5, 0.2, 1.0);
 }
 )";
@@ -77,8 +74,7 @@ unsigned int createShaderProgram(const char* vertSrc, const char* fragSrc) {
     glShaderSource(vertexShader, 1, &vertSrc, NULL);
     glCompileShader(vertexShader);
     glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
-    if (!success)
-    {
+    if (!success) {
         glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
         cout << "Vertex shader error:\n" << infoLog << endl;
     }
@@ -87,8 +83,7 @@ unsigned int createShaderProgram(const char* vertSrc, const char* fragSrc) {
     glShaderSource(fragmentShader, 1, &fragSrc, NULL);
     glCompileShader(fragmentShader);
     glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
-    if (!success)
-    {
+    if (!success) {
         glGetShaderInfoLog(fragmentShader, 512, NULL, infoLog);
         cout << "Fragment shader error:\n" << infoLog << endl;
     }
@@ -98,8 +93,7 @@ unsigned int createShaderProgram(const char* vertSrc, const char* fragSrc) {
     glAttachShader(program, fragmentShader);
     glLinkProgram(program);
     glGetProgramiv(program, GL_LINK_STATUS, &success);
-    if (!success)
-    {
+    if (!success) {
         glGetProgramInfoLog(program, 512, NULL, infoLog);
         cout << "Shader link error:\n" << infoLog << endl;
     }
@@ -119,8 +113,7 @@ int main()
 
     // * glfw window creation
     GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Gandere Sim", NULL, NULL);
-    if (window == NULL)
-    {
+    if (window == NULL) {
         cout << "Failed to create GLFW window" << endl;
         glfwTerminate();
         return -1;
@@ -129,8 +122,7 @@ int main()
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     // * Load all OpenGL function pointers
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
-    {
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         cout << "Failed to initialize GLAD" << endl;
         return -1;
     }
@@ -150,8 +142,7 @@ int main()
 
 
     // * render loop
-    while (!glfwWindowShouldClose(window))
-    {
+    while (!glfwWindowShouldClose(window)) {
         // * Input
         processInput(window);
 
