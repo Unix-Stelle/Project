@@ -46,9 +46,7 @@ void processInput(GLFWwindow *window) {
             glfwSetWindowMonitor(window, nullptr, 100, 100, 800, 600, 0);
         }
     }
-
     f11WasPressed = f11IsPressed;
-
 }
 
 // * Whenever the window size changed (by OS or user resize) this callback function executes
