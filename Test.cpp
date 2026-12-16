@@ -30,8 +30,12 @@ float vertices[] = {
 
 // * Process all input: query GLFW whether relevant keys are pressed/released this frame and react accordingly
 void processInput(GLFWwindow *window) {
-    static bool f11WasPressed = false;
+    bool f11WasPressed = false;
     bool f11IsPressed = glfwGetKey(window, GLFW_KEY_F11) == GLFW_PRESS;
+
+    const char* escapeMenu = R"(
+
+    )";
 
     if(glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, true);
@@ -56,19 +60,11 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 }
 
 const char* vertexShaderSource = R"(
-#version 330 core
-layout (location = 0) in vec3 aPos;
-void main() {
-    gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);
-}
+Shaders/3.3.shader.vs
 )";
 
 const char* fragmentShaderSource = R"(
-#version 330 core
-out vec4 FragColor;
-void main() {
-    FragColor = vec4(1.0, 0.5, 0.2, 1.0);
-}
+Shaders/3.3.shader.fs
 )";
 
 unsigned int createShaderProgram(const char* vertSrc, const char* fragSrc) {
