@@ -1,5 +1,6 @@
--Iinclude
+-xc++
 -std=c++17
+-Iinclude
 -Iinclude/imgui
 -Iinclude/imgui/backends
 

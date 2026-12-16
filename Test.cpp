@@ -5,6 +5,8 @@
 #include <imgui_impl_opengl3.h>
 #include <imgui.h>
 
+#include <Shader.hpp>
+
 #include <iostream>
 
 using namespace std;
@@ -17,6 +19,7 @@ bool IsFullScreen = false;
 unsigned int SCR_WIDTH = 960;
 unsigned int SCR_HEIGHT = 540;
 unsigned int VAO, VBO; // * Vertec Array Objects, Vertex Buffer Objects
+
 
 // * Triangle point coordinates
 float vertices[] = {
@@ -133,6 +136,8 @@ int main() {
         cout << "Failed to initialize GLAD" << endl;
         return -1;
     }
+
+    Shader testShader("Shaders/3.3.shader.vs", "Shaders/3.3.shader.fs");
 
     unsigned int shaderProgram = createShaderProgram(vertexShaderSource, fragmentShaderSource);
 
