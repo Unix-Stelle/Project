@@ -4,7 +4,7 @@
         {
             "label": "Build & Run Test",
             "type": "shell",
-            "command": "g++ -g Test.cpp src/glad.c -Iinclude -lglfw -lGL -ldl -lpthread -o Test && ./Test",
+            "command": "g++ -g Test.cpp src/glad.c -Iinclude -Iinclude/imgui -Iinclude/imgui/backends -L. -limgui -lglfw -lGL -ldl -lpthread -o Test && ./Test",
             "group": "build",
             "presentation": {
                 "panel": "dedicated",
@@ -14,7 +14,7 @@
         {
             "label": "Build & Run Main",
             "type": "shell",
-            "command": "g++ -g Main.cpp src/glad.c -Iinclude -lglfw -lGL -ldl -lpthread -o Main && ./Main",
+            "command": "g++ -g Main.cpp src/glad.c -Iinclude -Iinclude/imgui -Iinclude/imgui/backends -L. -limgui -lglfw -lGL -ldl -lpthread -o Main && ./Main",
             "group": "build",
             "presentation": {
                 "panel": "dedicated",

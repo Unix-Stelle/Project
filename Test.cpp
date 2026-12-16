@@ -1,6 +1,10 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui.h>
+
 #include <iostream>
 
 using namespace std;
@@ -12,7 +16,7 @@ void processInput(GLFWwindow *window);
 bool IsFullScreen = false; 
 unsigned int SCR_WIDTH = 960;
 unsigned int SCR_HEIGHT = 540;
-unsigned int VAO, VBO; // * Vertex Buffer Objects
+unsigned int VAO, VBO; // * Vertec Array Objects, Vertex Buffer Objects
 
 // * Triangle point coordinates
 float vertices[] = {
