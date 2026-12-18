@@ -2,16 +2,6 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build & Run Test",
-            "type": "shell",
-            "command": "g++ -g Test.cpp src/glad.c -Iinclude -Iinclude/imgui -Iinclude/imgui/backends -L. -limgui -lglfw -lGL -ldl -lpthread -o Test && ./Test",
-            "group": "build",
-            "presentation": {
-                "panel": "dedicated",
-                "reveal": "always"
-            }
-        },
-        {
             "label": "Build & Run Main",
             "type": "shell",
             "command": "g++ -g Main.cpp src/glad.c -Iinclude -Iinclude/imgui -Iinclude/imgui/backends -L. -limgui -lglfw -lGL -ldl -lpthread -o Main && ./Main",
